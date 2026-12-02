@@ -1,0 +1,370 @@
+{
+  "info": {
+    "_postman_id": "25cb53d7-9f78-4525-abc9-f36e7b4b91d8",
+    "name": "API Sanitaria",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58490743",
+    "_collection_link": "https://go.postman.co/collection/58490743-25cb53d7-9f78-4525-abc9-f36e7b4b91d8?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Registro de paciente",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Paciente de prueba\",\r\n  \"email\": \"registro.api@salud.test\",\r\n  \"password\": \"Paciente123!\",\r\n  \"weight\": 70,\r\n  \"height\": 170,\r\n  \"allergies\": [\"polen\"]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/register",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login médico",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "",
+              "if (json.data && json.data.token) {",
+              "  pm.environment.set(\"doctor_token\", json.data.token);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"medico@salud.test\",\r\n  \"password\": \"Medico123!\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login paciente",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "",
+              "if (json.data && json.data.token) {",
+              "  pm.environment.set(\"patient_token\", json.data.token);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"paciente1@salud.test\",\r\n  \"password\": \"Paciente123!\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Consultar ficha e historial propios",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{patient_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/patient/me",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "patient",
+            "me"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Actualizar peso y altura",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{patient_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"weight\": 68.5,\r\n  \"height\": 166\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/patient/me/vitals",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "patient",
+            "me",
+            "vitals"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Consultar ficha completa de Lucía",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{doctor_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/doctor/patients/2",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "doctor",
+            "patients",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Añadir entrada al historial",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{doctor_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"visit_date\": \"2026-12-02\",\r\n  \"diagnosis\": \"Revisión general\",\r\n  \"treatment\": \"Seguimiento según evolución\",\r\n  \"notes\": \"Paciente estable\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/doctor/patients/2/history",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "doctor",
+            "patients",
+            "2",
+            "history"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Actualizar alergias",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{doctor_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"allergies\": [\"penicilina\", \"marisco\"]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/doctor/patients/2/allergies",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "doctor",
+            "patients",
+            "2",
+            "allergies"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Sin token (esperado 401)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/doctor/patients/2",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "doctor",
+            "patients",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Token de paciente en ruta médica (esperado 403)",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{patient_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/doctor/patients/2",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "doctor",
+            "patients",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
